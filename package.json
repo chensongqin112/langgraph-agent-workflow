@@ -1,0 +1,28 @@
+{
+  "name": "langgraph-agent-workflow",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "langgraph-agent-workflow": "./dist/cli.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "test": "tsc && tsc -p tsconfig.test.json && node --test dist-test/gates.test.js dist-test/git.test.js dist-test/audit.test.js dist-test/route.test.js dist-test/graph.test.js"
+  },
+  "dependencies": {
+    "@cursor/sdk": "^1.5.5",
+    "@langchain/core": "^1.1.0",
+    "@langchain/langgraph": "^1.1.0",
+    "@langchain/langgraph-checkpoint-sqlite": "^1.0.0",
+    "zod": "^4.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.19.0",
+    "typescript": "^5.9.0"
+  }
+}
