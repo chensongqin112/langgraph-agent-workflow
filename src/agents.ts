@@ -2,7 +2,7 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { Agent, CursorAgentError, type SDKAgent, type ToolName } from "@cursor/sdk";
+import { Agent, CursorAgentError, type ModelSelection, type SDKAgent, type ToolName } from "@cursor/sdk";
 
 import { WorkflowError } from "./errors.js";
 import { log } from "./log.js";
@@ -24,6 +24,12 @@ const READ_ONLY_DENIED: ToolName[] = [
 ];
 
 const IMPLEMENTER_DENIED: ToolName[] = ["askQuestion", "task"];
+
+// A bare composer-2.5 id is served as the Fast variant. Plus only includes it with Fast off.
+function modelSelection(id: string): ModelSelection {
+  if (id === "composer-2.5") return { id, params: [{ id: "fast", value: "false" }] };
+  return { id };
+}
 
 export type PlanContext = {
   worktree: string;
@@ -83,7 +89,7 @@ export function createCursorAgents(modelId: string, apiKey: string): WorkflowAge
         model: modelId,
         apiKey,
         prompt,
-        sandbox: true,
+        sandbox: false,
         autoReview: false,
         readOnly: true,
       });
@@ -150,7 +156,7 @@ export function createCursorAgents(modelId: string, apiKey: string): WorkflowAge
         model: modelId,
         apiKey,
         prompt,
-        sandbox: true,
+        sandbox: false,
         autoReview: false,
         readOnly: true,
       });
@@ -192,7 +198,7 @@ async function runCursor(options: {
     agent = await Agent.create({
       apiKey: options.apiKey,
       name: `${options.role} ${options.runLabel}`,
-      model: { id: options.model },
+      model: modelSelection(options.model),
       mode: "agent",
       disallowedTools: options.readOnly ? READ_ONLY_DENIED : IMPLEMENTER_DENIED,
       local: {

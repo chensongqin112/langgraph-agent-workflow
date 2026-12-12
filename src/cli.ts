@@ -13,7 +13,7 @@ Options:
   --lint-command <cmd>       Linter run after tests and before the commit. A non-zero exit is retried once.
   --typecheck-command <cmd>  Typecheck run after lint and before the commit. A non-zero exit is retried once.
   --audit-command <cmd>      Dependency audit run when a manifest or lockfile changes. Default: npm audit --json.
-  --model <id>               Cursor model id. Default: composer-2.5. Requires CURSOR_API_KEY.
+  --model <id>               Cursor model id. Default: composer-2.5 with Fast off. Requires CURSOR_API_KEY.
   --run-id <id>              Checkpoint thread id. Default: a new timestamp id.
   --resume                   Continue a checkpointed run. Requires --repo and --run-id.
   --allow-extra-paths        Allow a task to change files outside its scope.
@@ -108,4 +108,7 @@ async function main(): Promise<void> {
   }
 }
 
-void main();
+void main().then(
+  () => process.exit(process.exitCode ?? 0),
+  () => process.exit(process.exitCode ?? 1),
+);

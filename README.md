@@ -28,7 +28,7 @@ node dist/cli.js \
   --audit-command "npm audit --json"
 ```
 
-`--repo` must already be a git repository. `--model` defaults to `composer-2.5`. Use an id from `Cursor.models.list()` when you want a different Cursor model.
+`--repo` must already be a git repository. `--model` defaults to `composer-2.5` with Fast off, which is the Composer setting Plus includes. Any other model id is passed through unchanged.
 
 What the script does:
 
